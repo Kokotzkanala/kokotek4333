@@ -1,0 +1,1681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>32Mansion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:        #1a1812;
+  --bg2:       #201e17;
+  --bg3:       #262318;
+  --sidebar:   #161410;
+  --border:    #2e2b22;
+  --border2:   #3a362a;
+  --text:      #c8c0aa;
+  --text2:     #958c78;
+  --text3:     #6b6355;
+  --heading:   #e0d8c6;
+  --link:      #c8a96e;
+  --link-h:    #e8c87e;
+  --accent:    #b8853a;
+  --accent2:   #d4a055;
+  --green:     #7aaa6a;
+  --red:       #c06060;
+  --gold:      #d4a855;
+  --serif:     'Lora', Georgia, serif;
+  --sans:      'Source Sans 3', Tahoma, sans-serif;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100%;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-h); text-decoration: underline; }
+
+/* ── WRAPPER ── */
+.page { max-width: 1060px; margin: 0 auto; padding: 0 12px; }
+
+/* ── TOP BAR ── */
+.topbar {
+  background: var(--sidebar);
+  border-bottom: 1px solid var(--border);
+  padding: 0 12px;
+}
+.topbar-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  font-size: 12px;
+  color: var(--text3);
+  gap: 12px;
+}
+.topbar-left { display: flex; gap: 16px; align-items: center; }
+.topbar-right { display: flex; gap: 12px; align-items: center; }
+.online-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--text3);
+}
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--bg2);
+  border-bottom: 2px solid var(--border2);
+  padding: 14px 12px 12px;
+}
+.site-header-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.site-title {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--heading);
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+.site-subtitle {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 4px;
+}
+.header-nav {
+  display: flex; gap: 4px; flex-wrap: wrap; align-items: center;
+}
+.hbtn {
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 5px 11px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.12s, color 0.12s;
+}
+.hbtn:hover { background: var(--border2); color: var(--text); }
+.hbtn.primary {
+  background: var(--accent);
+  border-color: var(--accent2);
+  color: #1a1500;
+  font-weight: 600;
+}
+.hbtn.primary:hover { background: var(--accent2); }
+
+/* ── NAV BAR ── */
+.navbar {
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+  padding: 0 12px;
+}
+.navbar-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+  align-items: center;
+}
+.nbtn {
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 8px 14px;
+  background: none;
+  border: none;
+  border-right: 1px solid var(--border);
+  color: var(--text2);
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+  white-space: nowrap;
+}
+.nbtn:first-child { border-left: 1px solid var(--border); }
+.nbtn:hover, .nbtn.active { background: var(--bg2); color: var(--heading); }
+
+/* ── ANNOUNCE ── */
+.announce-bar {
+  background: #241f10;
+  border-bottom: 1px solid #3d3515;
+  padding: 7px 12px;
+  font-size: 12px;
+  color: var(--gold);
+  text-align: center;
+}
+
+/* ── MAIN LAYOUT ── */
+.layout {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 0;
+  min-height: calc(100vh - 160px);
+}
+
+/* ── LEFT SIDEBAR ── */
+.sidebar {
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 14px 0;
+}
+.sb-section { margin-bottom: 18px; }
+.sb-title {
+  font-family: var(--serif);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 0 14px 7px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+.sb-link {
+  display: block;
+  padding: 5px 14px;
+  font-size: 13px;
+  color: var(--text2);
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+  background: none;
+  border-top: none; border-right: none; border-bottom: none;
+  width: 100%;
+  text-align: left;
+  font-family: var(--sans);
+}
+.sb-link:hover { background: var(--bg2); color: var(--text); border-left-color: var(--accent); }
+.sb-stat {
+  padding: 4px 14px;
+  font-size: 12px;
+  color: var(--text3);
+  display: flex;
+  justify-content: space-between;
+}
+.sb-stat span { color: var(--text2); }
+
+/* ── MAIN CONTENT ── */
+.main { padding: 16px 18px; }
+
+/* ── SECTION TITLE ── */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border2);
+  padding-bottom: 7px;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--heading);
+  font-weight: 600;
+}
+.section-sub { font-size: 12px; color: var(--text3); }
+
+/* ── SEARCH/FILTER ROW ── */
+.filter-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.filter-row input, .filter-row select {
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 5px 9px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  border-radius: 2px;
+  outline: none;
+}
+.filter-row input { flex: 1; min-width: 140px; }
+.filter-row input:focus, .filter-row select:focus { border-color: var(--accent); }
+.filter-row select { background: var(--bg3); cursor: pointer; }
+.filter-row select option { background: #201e17; }
+.fbtn {
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 5px 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.fbtn:hover { background: var(--border2); color: var(--text); }
+
+/* ── PRODUCT TABLE ── */
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.product-table thead tr {
+  background: var(--bg3);
+  border-bottom: 2px solid var(--border2);
+}
+.product-table th {
+  padding: 7px 10px;
+  text-align: left;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text2);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.product-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.08s;
+}
+.product-table tbody tr:hover { background: var(--bg2); }
+.product-table td {
+  padding: 9px 10px;
+  vertical-align: middle;
+}
+.td-name {
+  font-weight: 600;
+  color: var(--heading);
+  font-size: 13px;
+}
+.td-sub {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 1px;
+}
+.td-price {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.td-size {
+  color: var(--text2);
+  white-space: nowrap;
+}
+.td-delivery {
+  color: var(--text3);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.td-actions {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  white-space: nowrap;
+}
+.tbtn {
+  font-family: var(--sans);
+  font-size: 11px;
+  padding: 4px 9px;
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+  color: var(--text2);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.1s, color 0.1s;
+}
+.tbtn:hover { background: var(--border2); color: var(--text); }
+.tbtn.add {
+  background: var(--accent);
+  border-color: var(--accent2);
+  color: #1a1200;
+  font-weight: 600;
+}
+.tbtn.add:hover { background: var(--accent2); }
+.pack-badge {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  margin-left: 5px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.badge-rec { background: rgba(122,170,106,0.18); color: var(--green); border: 1px solid rgba(122,170,106,0.3); }
+.badge-best { background: rgba(212,168,85,0.18); color: var(--gold); border: 1px solid rgba(212,168,85,0.3); }
+.badge-excl { background: rgba(184,133,58,0.15); color: var(--accent2); border: 1px solid rgba(184,133,58,0.3); }
+
+/* ── CART (right panel) ── */
+.cart-panel {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 2px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.cart-panel-head {
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border2);
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--heading);
+}
+.cart-panel-body { padding: 10px 12px; }
+.cart-empty {
+  font-size: 12px;
+  color: var(--text3);
+  padding: 8px 0;
+  text-align: center;
+  font-style: italic;
+}
+.cart-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  gap: 6px;
+}
+.cart-row-name { color: var(--text); flex: 1; }
+.cart-row-price { color: var(--gold); white-space: nowrap; }
+.cart-row-qty { display: flex; gap: 3px; align-items: center; }
+.qbtn {
+  width: 18px; height: 18px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  cursor: pointer;
+  font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 1px;
+  line-height: 1;
+  padding: 0;
+  font-family: var(--sans);
+}
+.qbtn:hover { background: var(--border2); color: var(--text); }
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 8px 0 4px;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--heading);
+  border-top: 1px solid var(--border2);
+  margin-top: 4px;
+}
+.cart-total-price { color: var(--gold); }
+.cart-discount-note { font-size: 11px; color: var(--green); margin-top: 2px; }
+.cart-actions { display: flex; gap: 6px; margin-top: 8px; }
+.cart-note { font-size: 11px; color: var(--text3); margin-top: 6px; font-style: italic; }
+
+/* ── WHY US ── */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 8px;
+}
+.why-item {
+  background: var(--bg2);
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--text2);
+}
+.why-item::before { content: '✓ '; color: var(--green); }
+
+/* ── REVIEWS ── */
+.review-item {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.review-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3px;
+  font-size: 12px;
+}
+.review-author { font-weight: 600; color: var(--text); }
+.review-stars { color: var(--gold); font-size: 13px; }
+.review-text { color: var(--text2); line-height: 1.5; }
+
+/* ── FAQ ── */
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q {
+  padding: 9px 0;
+  cursor: pointer;
+  color: var(--link);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: var(--sans);
+}
+.faq-q::before { content: '+'; color: var(--text3); font-size: 14px; font-weight: 600; transition: content 0.1s; flex-shrink: 0; }
+.faq-q.open::before { content: '−'; }
+.faq-q:hover { color: var(--link-h); }
+.faq-a { display: none; padding: 0 0 10px 18px; font-size: 12px; color: var(--text2); line-height: 1.6; }
+.faq-a.open { display: block; }
+
+/* ── REFERRAL ── */
+.ref-input-row { display: flex; gap: 6px; margin-top: 6px; }
+.ref-input-row input {
+  flex: 1;
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 5px 8px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--link);
+  border-radius: 2px;
+  outline: none;
+}
+
+/* ── MODALS ── */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 20px;
+  overflow: auto;
+}
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  max-width: 640px;
+  width: 96%;
+  max-height: 90vh;
+  overflow: auto;
+  transform: translateY(6px);
+  opacity: 0;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+}
+.modal.show { transform: translateY(0); opacity: 1; }
+.modal-head {
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border2);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--heading);
+}
+.modal-body { padding: 14px 16px; }
+.modal-body p { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 10px; }
+.modal-body ul { padding-left: 16px; color: var(--text2); font-size: 12px; line-height: 1.8; margin-bottom: 10px; }
+.modal-body ul li::marker { color: var(--accent); }
+
+/* form */
+.field { margin-bottom: 11px; }
+.field label { display: block; font-size: 12px; color: var(--text3); margin-bottom: 4px; letter-spacing: 0.3px; }
+.field input, .field textarea, .field select {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 6px 9px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  border-radius: 2px;
+  outline: none;
+}
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); }
+.field textarea { resize: vertical; }
+.field select { cursor: pointer; }
+.field select option { background: #201e17; }
+
+.msg-ok { font-size: 12px; color: var(--green); margin-top: 7px; }
+.msg-ok::before { content: '✓ '; }
+.msg-err { font-size: 12px; color: var(--red); margin-top: 7px; }
+.msg-err::before { content: '⚠ '; }
+
+/* order code */
+.order-code {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 2px;
+  padding: 7px 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  display: inline-block;
+  margin: 6px 0;
+}
+
+/* payment panel */
+.pay-panel { display: none; margin-top: 10px; padding: 10px 12px; background: var(--bg3); border: 1px solid var(--border); }
+.pay-panel.active { display: block; }
+.addr-row {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.addr-label { color: var(--text3); min-width: 38px; font-size: 11px; padding-top: 1px; }
+.addr-val { font-family: 'Courier New', monospace; color: var(--text); word-break: break-all; flex: 1; font-size: 11px; }
+.pay-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+
+/* math */
+.math-eq {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--gold);
+  margin: 10px 0;
+  letter-spacing: 2px;
+}
+.math-in {
+  width: 90px;
+  font-family: var(--sans);
+  font-size: 16px;
+  padding: 5px 9px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  border-radius: 2px;
+  outline: none;
+  letter-spacing: 2px;
+}
+.math-in:focus { border-color: var(--accent); }
+
+/* offer */
+.offer-timer {
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text2);
+  display: none;
+}
+.cdown { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--gold); }
+
+/* invite list */
+.inv-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 8px 0; }
+.inv-table td { padding: 5px 8px; border-bottom: 1px solid var(--border); color: var(--text2); }
+.inv-table td:last-child { color: var(--gold); text-align: right; }
+
+/* star rating */
+.stars { display: flex; gap: 6px; margin: 6px 0 10px; }
+.star { font-size: 22px; cursor: pointer; color: var(--border2); transition: color 0.1s; user-select: none; }
+.star.on { color: var(--gold); }
+
+/* toast */
+.toast {
+  position: fixed;
+  bottom: 18px; right: 18px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-size: 13px;
+  padding: 9px 16px;
+  z-index: 9999;
+  display: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  max-width: 300px;
+}
+
+/* back to top */
+#btt {
+  position: fixed; right: 18px; bottom: 58px;
+  display: none;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--sidebar);
+  border-top: 1px solid var(--border);
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--text3);
+}
+.footer-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer-right { display: flex; gap: 6px; align-items: center; }
+.footer-right input {
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 4px 8px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  border-radius: 2px;
+  outline: none;
+  width: 170px;
+}
+.footer-right input:focus { border-color: var(--accent); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 780px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 10px 0; }
+  .product-table thead { display: none; }
+  .product-table tbody tr { display: block; padding: 10px 0; border-bottom: 2px solid var(--border2); }
+  .product-table td { display: block; padding: 3px 10px; border: none; }
+  .td-actions { padding-top: 6px; }
+  .site-header-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+@media (max-width: 520px) {
+  .header-nav { gap: 4px; }
+  .hbtn { font-size: 11px; padding: 5px 8px; }
+  .site-title { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="online-badge"><span class="dot"></span> <span id="visitor-count">—</span> online now</div>
+      <span>Trusted since 2021</span>
+      <span>1,000+ customers</span>
+    </div>
+    <div class="topbar-right">
+      <a href="#" onclick="scrollToId('faq-section');return false">FAQ</a>
+      <a href="#" onclick="openSupport();return false">Support</a>
+      <a href="https://t.me/osahavac" target="_blank">Contact</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="site-header">
+  <div class="site-header-inner">
+    <div>
+      <div class="site-title">32Mansion</div>
+      <div class="site-subtitle"> — Mega &amp; Torrent Delivery</div>
+    </div>
+    <div class="header-nav">
+      <button class="hbtn" onclick="scrollToId('listings')">Browse Packs</button>
+      <button class="hbtn" onclick="openOffer()">Free Preview</button>
+      <button class="hbtn" onclick="openFreeLink()">Free 10 GB</button>
+      <button class="hbtn" onclick="openFreeGB()">Invite Rewards</button>
+      <button class="hbtn primary" onclick="beginCheckout()">Checkout →</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="navbar">
+  <div class="navbar-inner">
+    <button class="nbtn active" onclick="scrollToId('listings')">All Packs</button>
+    <button class="nbtn" onclick="scrollToId('why-section')">Why Us</button>
+    <button class="nbtn" onclick="scrollToId('reviews-section')">Reviews</button>
+    <button class="nbtn" onclick="scrollToId('referral-section')">Referral</button>
+    <button class="nbtn" onclick="scrollToId('faq-section')">FAQ</button>
+  </div>
+</div>
+
+<!-- ANNOUNCE -->
+<div class="announce-bar">
+  🔥 Special offer: Buy 3 or more packs and receive 30% off your total — discount applied automatically at checkout.
+</div>
+
+<!-- LAYOUT -->
+<div class="page">
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sb-section">
+        <div class="sb-title">Browse</div>
+        <button class="sb-link" onclick="scrollToId('listings')">All Packs</button>
+        <button class="sb-link" onclick="filterByDelivery('Mega')">Mega Link Packs</button>
+        <button class="sb-link" onclick="filterByDelivery('Torrent')">Torrent Packs</button>
+        <button class="sb-link" onclick="filterByDelivery('Cloud')">Cloud Packs</button>
+        <button class="sb-link" onclick="resetFilters()">Show All</button>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-title">Quick Actions</div>
+        <button class="sb-link" onclick="openOffer()">Free Preview</button>
+        <button class="sb-link" onclick="openFreeLink()">Free 10 GB [Mega]</button>
+        <button class="sb-link" onclick="openFreeGB()">Invite Rewards</button>
+        <button class="sb-link" onclick="openReferralPrompt()">Referral Program</button>
+        <button class="sb-link" onclick="openSupport()">Support</button>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-title">Site Stats</div>
+        <div class="sb-stat">Online now <span id="sb-online">—</span></div>
+        <div class="sb-stat">Total packs <span>13</span></div>
+        <div class="sb-stat">Customers <span>1,000+</span></div>
+        <div class="sb-stat">Since <span>2021</span></div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-title">Cart</div>
+        <div class="sb-stat">Items <span id="sb-cart-count">0</span></div>
+        <div class="sb-stat">Total <span id="sb-cart-total">$0.00</span></div>
+        <button class="sb-link" onclick="beginCheckout()">Go to Checkout</button>
+        <button class="sb-link" onclick="clearCart()">Clear Cart</button>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-title">Contact</div>
+        <div style="padding:4px 14px;font-size:12px;color:var(--text3);line-height:1.5">
+          DM seller on Telegram:<br/>
+          <a href="https://t.me/osahavac" target="_blank" style="color:var(--link)">@osahavac</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- LISTINGS -->
+      <div id="listings" style="margin-bottom:28px">
+        <div class="section-head">
+          <div class="section-title">Pack Listings</div>
+          <div class="section-sub" id="pack-count-label">13 packs available</div>
+        </div>
+        <div class="filter-row">
+          <input type="search" id="search" placeholder="Search packs..." oninput="renderTable()"/>
+          <select id="sort" onchange="renderTable()">
+            <option value="default">Sort: Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="size-desc">Size: Largest First</option>
+          </select>
+          <button class="fbtn" onclick="resetFilters()">Reset</button>
+          <button class="fbtn" onclick="addRecommended()">Add Recommended</button>
+          <button class="fbtn" onclick="exportCart()">Export Cart</button>
+          <button class="fbtn" onclick="importCart()">Import Cart</button>
+        </div>
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th style="width:30px">#</th>
+              <th>Pack Name</th>
+              <th>Size</th>
+              <th>Delivery</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="product-tbody">
+          </tbody>
+        </table>
+        <div style="margin-top:10px;font-size:12px;color:var(--text3)">
+          ✓ All links verified &nbsp;·&nbsp; ⚡ Fast delivery &nbsp;·&nbsp; <a href="#" onclick="scrollToId('reviews-section');return false">See customer reviews</a>
+        </div>
+      </div>
+
+      <!-- CART (inline for mobile / additional display) -->
+      <div style="margin-bottom:28px" id="cart-section">
+        <div class="section-head">
+          <div class="section-title">Your Cart <span style="font-size:13px;font-weight:400;color:var(--text3)" id="cart-count-head">(0 items)</span></div>
+          <button class="fbtn" onclick="clearCart()">Clear cart</button>
+        </div>
+        <div class="cart-panel">
+          <div class="cart-panel-body">
+            <div id="cart-list-main"><div class="cart-empty">Your cart is empty.</div></div>
+            <div class="cart-total-row">
+              <span>Total</span>
+              <span class="cart-total-price" id="cart-total-main">$0.00</span>
+            </div>
+            <div class="cart-discount-note" id="cart-discount-note" style="display:none"></div>
+            <div class="cart-actions">
+              <button class="hbtn primary" onclick="beginCheckout()">Proceed to Checkout</button>
+              <button class="hbtn" onclick="openSupport()">Support</button>
+            </div>
+            <div class="cart-note">After checkout you'll receive an order code — DM @osahavac on Telegram to complete delivery.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHY US -->
+      <div style="margin-bottom:28px" id="why-section">
+        <div class="section-head">
+          <div class="section-title">Why 32Mansion?</div>
+        </div>
+        <div class="why-grid">
+          <div class="why-item">Trusted collections, curated since 2021</div>
+          <div class="why-item">Fast delivery — 0 to 12 hours</div>
+          <div class="why-item">All links verified before listing</div>
+          <div class="why-item">Organised, well-structured content</div>
+          <div class="why-item">Multiple payment methods accepted</div>
+          <div class="why-item">1,000+ satisfied customers</div>
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div style="margin-bottom:28px" id="reviews-section">
+        <div class="section-head">
+          <div class="section-title">Customer Reviews</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="font-family:var(--serif);font-size:14px;color:var(--gold)" id="avg-rating-display">—</span>
+            <button class="fbtn" onclick="openReviewModal()">Write a Review</button>
+          </div>
+        </div>
+        <div id="reviews-list"></div>
+        <div style="font-size:11px;color:var(--text3);margin-top:8px;font-style:italic">Reviews are moderated by the team before appearing publicly.</div>
+      </div>
+
+      <!-- REFERRAL -->
+      <div style="margin-bottom:28px" id="referral-section">
+        <div class="section-head">
+          <div class="section-title">Referral Program</div>
+        </div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:8px">Share your referral link. When someone uses it, contact the seller on Telegram to arrange a discount for you or them.</p>
+        <div class="ref-input-row">
+          <input id="ref-link" readonly/>
+          <button class="fbtn" onclick="copyReferral()">Copy link</button>
+          <button class="fbtn" onclick="shareReferral()">Share</button>
+          <button class="fbtn" onclick="openReferralPrompt()">Free packs info</button>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div style="margin-bottom:28px" id="faq-section">
+        <div class="section-head"><div class="section-title">Frequently Asked Questions</div></div>
+        <div id="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFAQ(this)">How do I receive my files after purchase?</button>
+            <div class="faq-a">After purchase you'll DM the seller on Telegram (@osahavac) with your order code. You'll then receive your Mega links or torrent folders directly.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFAQ(this)">What payment methods are accepted?</button>
+            <div class="faq-a">Telegram Gift cards, Discord Nitro, Crypto (BTC, USDT, ETH), PayPal, and other methods. Select your preferred method during checkout.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFAQ(this)">How long does delivery take?</button>
+            <div class="faq-a">Orders under $100: approximately 2–12 hours. Orders of $100 or more: 0–2 hours (priority). Times may vary depending on seller availability.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFAQ(this)">How does the 30% discount work?</button>
+            <div class="faq-a">Add 3 or more packs to your cart and the 30% discount is applied automatically to your subtotal at checkout. No code needed.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFAQ(this)">How do I claim invite rewards?</button>
+            <div class="faq-a">Share your referral link and track invites. Once you reach the required number, DM the seller on Telegram with screenshots to claim your free content.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main -->
+  </div><!-- /layout -->
+</div><!-- /page -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-inner">
+    <div>© 32Mansion 2021–2026 &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; </div>
+    <div class="footer-right">
+      <input id="newsletter-email" placeholder="Email for updates (optional)" type="email"/>
+      <button class="fbtn" onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+  </div>
+</div>
+
+<button class="hbtn" id="btt" style="position:fixed;right:18px;bottom:18px;display:none;z-index:100" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+<div id="toast" class="toast"></div>
+
+<!-- ════════════════════════════════
+     MODALS
+════════════════════════════════ -->
+
+<!-- CHECKOUT -->
+<div class="modal-backdrop" id="checkout-modal">
+  <div class="modal" id="checkout-box">
+    <div class="modal-head">
+      <div class="modal-title">Checkout</div>
+      <button class="fbtn" onclick="closeCheckout()">✕ Close</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+        <div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:4px;letter-spacing:0.5px">ORDER CODE — send this to the seller</div>
+          <div class="order-code" id="order-code">—</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Order Total</div>
+          <div style="font-family:var(--serif);font-size:22px;font-weight:600;color:var(--gold)" id="modal-total">$0.00</div>
+          <div id="modal-eta" style="font-size:11px;color:var(--text2);margin-top:2px"></div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:4px">Items in order:</div>
+      <div id="modal-cart-items" style="margin-bottom:12px;font-size:12px;background:var(--bg3);border:1px solid var(--border);padding:8px 10px"></div>
+      <div class="field">
+        <label>Payment Method</label>
+        <select id="payment-method" onchange="updatePaymentPanels()">
+          <option value="telegram">Telegram Gift Card</option>
+          <option value="discord">Discord Nitro</option>
+          <option value="crypto">Crypto (BTC / USDT / ETH)</option>
+          <option value="paypal">PayPal</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <!-- PayPal -->
+      <div class="pay-panel" id="pp-paypal">
+        <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:8px">
+          Pay via PayPal. After paying, DM the seller on Telegram with your order code and PayPal transaction ID.<br/>
+          Amount to pay: <strong style="color:var(--gold)" id="paypal-amt">$0.00</strong>
+        </div>
+        <div class="pay-actions">
+          <button class="hbtn primary" id="pp-pay-btn">Open PayPal</button>
+          <button class="hbtn" id="pp-notify-btn">I Paid — Notify Seller</button>
+          <button class="hbtn" id="pp-dm-btn">DM Seller</button>
+        </div>
+      </div>
+      <!-- Crypto -->
+      <div class="pay-panel" id="pp-crypto">
+        <div style="font-size:12px;color:var(--text2);margin-bottom:6px">Send the exact amount to one of the addresses below. Include your order code when notifying.</div>
+        <div class="addr-row"><span class="addr-label">USDT</span><span class="addr-val" id="addr-usdt">—</span><button class="tbtn" onclick="copyAddress('usdt')">Copy</button></div>
+        <div class="addr-row"><span class="addr-label">BTC</span><span class="addr-val" id="addr-btc">—</span><button class="tbtn" onclick="copyAddress('btc')">Copy</button></div>
+        <div class="addr-row"><span class="addr-label">ETH</span><span class="addr-val" id="addr-eth">—</span><button class="tbtn" onclick="copyAddress('eth')">Copy</button></div>
+        <div class="pay-actions">
+          <button class="hbtn primary" id="crypto-paid-btn">I Paid — Open Chat</button>
+          <button class="hbtn" id="crypto-notify-btn">Notify on Telegram</button>
+          <button class="fbtn" onclick="copyAllAddresses()">Copy All Addresses</button>
+        </div>
+      </div>
+      <!-- Other -->
+      <div class="pay-panel active" id="pp-other">
+        <p>Include your order code when messaging the seller on Telegram. They will guide you through the payment process.</p>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:12px 0"/>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="hbtn primary" id="dm-btn">Open Telegram Chat</button>
+        <button class="hbtn" onclick="copyOrderSummary()">Copy Order Summary</button>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-top:8px;font-style:italic">Copy your order code before closing this window.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PREVIEW MATH -->
+<div class="modal-backdrop" id="preview-modal">
+  <div class="modal" id="preview-box">
+    <div class="modal-head">
+      <div class="modal-title">Free Preview — Verification</div>
+      <button class="fbtn" onclick="closeM('preview-modal','preview-box')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Solve this simple equation to unlock the preview:</p>
+      <div class="math-eq" id="math-q">? + ? = ?</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input class="math-in" id="math-ans" placeholder="??" onkeydown="if(event.key==='Enter')checkAnswer()"/>
+        <button class="hbtn primary" onclick="checkAnswer()">Submit</button>
+      </div>
+      <div class="msg-err" id="math-err" style="display:none">Incorrect answer — try again.</div>
+    </div>
+  </div>
+</div>
+
+<!-- OFFER -->
+<div class="modal-backdrop" id="offer-modal">
+  <div class="modal" id="offer-box">
+    <div class="modal-head">
+      <div class="modal-title">Unlock Free Preview</div>
+      <button class="fbtn" onclick="closeOffer()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>To access the free preview, complete a short offer from our partner network (survey, free trial, or app download). This keeps previews free for everyone.</p>
+      <p><strong style="color:var(--text)">How it works:</strong></p>
+      <ul>
+        <li>Click "Open Offer" — completes in a new tab.</li>
+        <li>Finish the task on the offer page.</li>
+        <li>Return here — a 15-second timer will begin.</li>
+        <li>After the timer, solve a short math puzzle for access.</li>
+      </ul>
+      <div style="margin-top:12px">
+        <button class="hbtn primary" id="offer-btn" onclick="startOffer()">Open Offer</button>
+      </div>
+      <div class="offer-timer" id="offer-timer">
+        Verifying completion… unlocking in <span class="cdown" id="countdown">15</span> seconds.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FREE LINK -->
+<div class="modal-backdrop" id="freelink-modal">
+  <div class="modal" id="freelink-box" style="max-width:780px">
+    <div class="modal-head">
+      <div class="modal-title">Free 10 GB Mega Link</div>
+      <button class="fbtn" onclick="closeM('freelink-modal','freelink-box')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Complete a short partner offer below to unlock your free 10 GB Mega link. Powered by CPAgrip — trusted partner network.</p>
+      <iframe src="https://playabledownload.com/1856047" style="width:100%;height:380px;border:1px solid var(--border);background:#111;margin-top:8px;display:block"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- FREE GB / INVITE -->
+<div class="modal-backdrop" id="freegb-modal">
+  <div class="modal" id="freegb-box">
+    <div class="modal-head">
+      <div class="modal-title">Invite Rewards</div>
+      <button class="fbtn" onclick="closeM('freegb-modal','freegb-box')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Invite users via your referral link. Once you reach the required number, DM the seller on Telegram with screenshots to claim your reward.</p>
+      <table class="inv-table">
+        <tr><td>Pack 1 — 30 invites</td><td>5 GB free</td></tr>
+        <tr><td>Pack 2 — 80 invites</td><td>20 GB free</td></tr>
+        <tr><td>Pack 3 — 100 invites</td><td>50 GB free</td></tr>
+        <tr><td>Pack 4 — 120 invites</td><td>75 GB free</td></tr>
+        <tr><td>Pack 5 — 150 invites</td><td>120 GB free</td></tr>
+      </table>
+      <button class="hbtn amber" style="margin-top:4px" onclick="window.open('https://t.me/osahavac','_blank')">DM Seller to Claim</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUPPORT -->
+<div class="modal-backdrop" id="support-modal">
+  <div class="modal" id="support-box">
+    <div class="modal-head">
+      <div class="modal-title">Support Request</div>
+      <button class="fbtn" onclick="closeM('support-modal','support-box')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Provide your Telegram or Discord username and a description of your issue (minimum 30 characters).</p>
+      <div class="field"><label>Your Username (Telegram / Discord)</label><input id="sup-user" placeholder="@username"/></div>
+      <div class="field"><label>Issue Description</label><textarea id="sup-msg" rows="4" placeholder="Describe your issue in detail..."></textarea></div>
+      <button class="hbtn primary" id="sup-btn" onclick="sendSupport()">Submit Request</button>
+      <div class="msg-ok" id="sup-ok" style="display:none">Request submitted.</div>
+      <div class="msg-err" id="sup-err" style="display:none"></div>
+      <div style="font-size:11px;color:var(--text3);margin-top:8px;font-style:italic">Please submit genuine requests only.</div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW -->
+<div class="modal-backdrop" id="review-modal">
+  <div class="modal" id="review-box">
+    <div class="modal-head">
+      <div class="modal-title">Write a Review</div>
+      <button class="fbtn" onclick="closeM('review-modal','review-box')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label>Name (leave blank for anonymous)</label><input id="rev-name" placeholder="Anonymous"/></div>
+      <div class="field">
+        <label>Rating</label>
+        <div class="stars" id="star-row">
+          <span class="star on" data-v="1" onclick="setStar(1)">★</span>
+          <span class="star on" data-v="2" onclick="setStar(2)">★</span>
+          <span class="star on" data-v="3" onclick="setStar(3)">★</span>
+          <span class="star on" data-v="4" onclick="setStar(4)">★</span>
+          <span class="star on" data-v="5" onclick="setStar(5)">★</span>
+        </div>
+        <input type="hidden" id="rev-rating" value="5"/>
+      </div>
+      <div class="field"><label>Review Text (minimum 10 characters)</label><textarea id="rev-text" rows="4" placeholder="Write your review..."></textarea></div>
+      <button class="hbtn primary" id="rev-btn" onclick="sendReview()">Submit Review</button>
+      <div class="msg-ok" id="rev-ok" style="display:none">Review submitted — thank you!</div>
+      <div class="msg-err" id="rev-err" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PACK RATING -->
+<div class="modal-backdrop" id="rating-modal">
+  <div class="modal" id="rating-box">
+    <div class="modal-head">
+      <div class="modal-title">Rate this Pack</div>
+      <button class="fbtn" onclick="closeM('rating-modal','rating-box')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:12px;color:var(--text3);margin-bottom:8px">Pack: <strong style="color:var(--text)" id="rat-title">—</strong></div>
+      <div class="field">
+        <label>Rating</label>
+        <select id="rat-val">
+          <option value="5">5 — Excellent</option>
+          <option value="4">4 — Good</option>
+          <option value="3">3 — Okay</option>
+          <option value="2">2 — Poor</option>
+          <option value="1">1 — Terrible</option>
+        </select>
+      </div>
+      <div class="field"><label>Comment (optional)</label><textarea id="rat-comment" rows="3" placeholder="Optional comment..."></textarea></div>
+      <button class="hbtn primary" id="rat-btn" onclick="sendRating()">Submit Rating</button>
+      <div class="msg-ok" id="rat-ok" style="display:none">Rating submitted. Thank you!</div>
+    </div>
+  </div>
+</div>
+
+<!-- REFERRAL MODAL -->
+<div class="modal-backdrop" id="referral-modal">
+  <div class="modal" id="referral-box" style="max-width:500px">
+    <div class="modal-head">
+      <div class="modal-title">Referral Program</div>
+      <button class="fbtn" onclick="closeM('referral-modal','referral-box')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Share your referral link. When others sign up through it, contact the seller to arrange a discount or reward.</p>
+      <div class="field">
+        <label>Your Referral Link</label>
+        <div style="display:flex;gap:6px">
+          <input id="ref-modal-link" readonly style="font-size:11px;color:var(--link)"/>
+          <button class="fbtn" onclick="copyReferral()">Copy</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="fbtn" onclick="shareReferral()">Share on Telegram</button>
+        <button class="fbtn" onclick="shareWhatsApp()">WhatsApp</button>
+        <button class="fbtn" onclick="shareTwitter()">Twitter/X</button>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin-bottom:12px"/>
+      <p><strong style="color:var(--text)">Invite reward tiers:</strong></p>
+      <table class="inv-table">
+        <tr><td>Pack 1 — 30 invites</td><td>5 GB free</td></tr>
+        <tr><td>Pack 2 — 80 invites</td><td>20 GB free</td></tr>
+        <tr><td>Pack 3 — 100 invites</td><td>50 GB free</td></tr>
+      </table>
+      <button class="hbtn primary" style="margin-top:8px" onclick="window.open('https://t.me/osahavac','_blank')">DM Seller to Claim</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ SCRIPTS ══════════════════ -->
+<script>
+const TG       = 'osahavac';
+const PREVIEW  = 'https://magafiles.com/1866641';
+const OFFER    = 'https://ridefiles.net/1856043';
+const PAYPAL   = 'https://paypal.me/klarakolesarova';
+const CRYPTO   = {
+  usdt: 'unavaliable',
+  btc:  'bc1q4238phfqk7adk067wm6rzj27vln2ngl938qppy',
+  eth:  '0xcbFFD1964041FbfA5A54a3F1D5a91FFD42CB7b22'
+};
+
+const PACKS = [
+  {id:'1',  name:'Pack 1',            sub:'Starter',   price:20,  size:80,   unit:'GB', delivery:'Mega Link',              badge:null},
+  {id:'2',  name:'Pack 2',            sub:'',          price:50,  size:125,  unit:'GB', delivery:'Mega Link',              badge:null},
+  {id:'3',  name:'Pack 3',            sub:'',          price:80,  size:250,  unit:'GB', delivery:'Mega Link',              badge:'rec'},
+  {id:'4',  name:'Pack 4',            sub:'',          price:100, size:500,  unit:'GB', delivery:'Mega Link',              badge:'best'},
+  {id:'5',  name:'Pack 5',            sub:'',          price:130, size:2,    unit:'TB', delivery:'Torrent Folder',         badge:null},
+  {id:'6',  name:'Pack 6',            sub:'',          price:55,  size:170,  unit:'GB', delivery:'2 Categories [Mega]',   badge:null},
+  {id:'7',  name:'Pack 7',            sub:'',          price:45,  size:120,  unit:'GB', delivery:'Mega Link',              badge:null},
+  {id:'8',  name:'Pack 8',            sub:'',          price:60,  size:300,  unit:'GB', delivery:'Cloud Folder',           badge:null},
+  {id:'9',  name:'Pack 9',            sub:'',          price:70,  size:350,  unit:'GB', delivery:'Cloud Folder',           badge:null},
+  {id:'10', name:'Pack 10',           sub:'',          price:85,  size:420,  unit:'GB', delivery:'Mixed (Mega + Cloud)',   badge:null},
+  {id:'11', name:'Pack 11',           sub:'Curated',   price:95,  size:480,  unit:'GB', delivery:'Fast Mirrors',           badge:null},
+  {id:'12', name:'Pack 12',           sub:'Ultimate',  price:150, size:900,  unit:'GB', delivery:'Mixed',                 badge:null},
+  {id:'club',name:'32Mansion Invite', sub:'Exclusive', price:300, size:0,    unit:'',   delivery:'Membership + Priority',  badge:'excl'},
+];
+
+/* ── UTILS ── */
+function uid(n=6){const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<n;i++)s+=c[~~(Math.random()*c.length)];return s;}
+function genCode(){const d=new Date();return `MC-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${uid(4)}`;}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#039;"})[m]);}
+function toast(m,ms=2000){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',ms);}
+function scrollToId(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});}
+function cooldownBtn(btn,s){btn.disabled=true;const o=btn.textContent;let r=s;const i=setInterval(()=>{r--;btn.textContent=`${o} (${r}s)`;if(r<=0){clearInterval(i);btn.disabled=false;btn.textContent=o;}},1000);}
+
+/* ── MODAL ── */
+function openM(bId,mId){const b=document.getElementById(bId),m=document.getElementById(mId);if(!b||!m)return;b.style.display='flex';setTimeout(()=>m.classList.add('show'),10);}
+function closeM(bId,mId){const b=document.getElementById(bId),m=document.getElementById(mId);if(!b||!m)return;m.classList.remove('show');setTimeout(()=>b.style.display='none',200);}
+
+/* ── PRODUCT TABLE ── */
+let _deliveryFilter='';
+
+function renderTable(){
+  const q=(document.getElementById('search').value||'').toLowerCase().trim();
+  const sort=document.getElementById('sort').value;
+  let packs=[...PACKS];
+
+  if(q) packs=packs.filter(p=>(p.name+p.sub+p.delivery+p.price).toLowerCase().includes(q));
+  if(_deliveryFilter) packs=packs.filter(p=>p.delivery.toLowerCase().includes(_deliveryFilter.toLowerCase()));
+
+  if(sort==='price-asc') packs.sort((a,b)=>a.price-b.price);
+  else if(sort==='price-desc') packs.sort((a,b)=>b.price-a.price);
+  else if(sort==='size-desc') packs.sort((a,b)=>{const sa=a.unit==='TB'?a.size*1000:a.size; const sb=b.unit==='TB'?b.size*1000:b.size; return sb-sa;});
+
+  const tbody=document.getElementById('product-tbody');
+  tbody.innerHTML='';
+  packs.forEach((p,i)=>{
+    const badgeHtml=p.badge?`<span class="pack-badge badge-${p.badge}">${p.badge==='rec'?'Recommended':p.badge==='best'?'Best Value':'Exclusive'}</span>`:'';
+    const sizeHtml=p.size>0?`${p.size} ${p.unit}`:'—';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td style="color:var(--text3);font-size:12px">${i+1}</td>
+      <td>
+        <div class="td-name">${esc(p.name)} ${badgeHtml}</div>
+        ${p.sub?`<div class="td-sub">${esc(p.sub)}</div>`:''}
+      </td>
+      <td class="td-size">${sizeHtml}</td>
+      <td class="td-delivery">${esc(p.delivery)}</td>
+      <td class="td-price">$${p.price}</td>
+      <td>
+        <div class="td-actions">
+          <button class="tbtn add" onclick="addById('${p.id}')">Add to cart</button>
+          <button class="tbtn" onclick="openOffer()">Preview</button>
+          <button class="tbtn" onclick="openRating('${p.id}','${esc(p.name)}')">Rate</button>
+        </div>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+  const lbl=document.getElementById('pack-count-label');
+  if(lbl) lbl.textContent=`${packs.length} pack${packs.length!==1?'s':''} listed`;
+}
+
+function filterByDelivery(type){
+  _deliveryFilter=type;
+  document.getElementById('search').value='';
+  renderTable();
+  scrollToId('listings');
+}
+
+function resetFilters(){
+  _deliveryFilter='';
+  document.getElementById('search').value='';
+  document.getElementById('sort').value='default';
+  renderTable();
+}
+
+/* ── CART ── */
+function getCart(){try{return JSON.parse(localStorage.getItem('mansion_cart')||'[]');}catch{return[];}}
+function saveCart(c){localStorage.setItem('mansion_cart',JSON.stringify(c));renderCart();}
+
+function addById(id){
+  const p=PACKS.find(x=>x.id===id);if(!p)return;
+  const c=getCart();
+  const f=c.find(x=>x.id===id);
+  if(f)f.qty++;else c.push({id:p.id,name:p.name,price:p.price,qty:1});
+  saveCart(c);
+  toast(`${p.name} added to cart`);
+}
+
+function changeQty(id,d){
+  const c=getCart();const f=c.find(x=>x.id===id);
+  if(!f)return;
+  f.qty=Math.max(1,f.qty+d);
+  saveCart(c);
+}
+
+function removeItem(id){saveCart(getCart().filter(x=>x.id!==id));}
+function clearCart(){localStorage.removeItem('mansion_cart');renderCart();}
+
+function totals(){
+  const c=getCart();
+  const raw=c.reduce((s,x)=>s+x.price*x.qty,0);
+  const rate=c.length>=3?0.3:0;
+  return{raw,rate,discount:raw*rate,total:raw*(1-rate)};
+}
+
+function renderCart(){
+  const c=getCart();
+  const t=totals();
+  const count=c.reduce((s,x)=>s+x.qty,0);
+
+  // sidebar
+  document.getElementById('sb-cart-count').textContent=count;
+  document.getElementById('sb-cart-total').textContent=`$${t.total.toFixed(2)}`;
+  document.getElementById('cart-count-head').textContent=`(${count} item${count!==1?'s':''})`;
+
+  // main cart
+  const list=document.getElementById('cart-list-main');
+  const totalEl=document.getElementById('cart-total-main');
+  const discEl=document.getElementById('cart-discount-note');
+  list.innerHTML='';
+  if(!c.length){
+    list.innerHTML='<div class="cart-empty">Your cart is empty.</div>';
+    totalEl.textContent='$0.00';
+    discEl.style.display='none';
+    return;
+  }
+  c.forEach(x=>{
+    const row=document.createElement('div');
+    row.className='cart-row';
+    row.innerHTML=`<span class="cart-row-name">${esc(x.name)}</span>
+      <span class="cart-row-qty">
+        <button class="qbtn" onclick="changeQty('${x.id}',-1)">−</button>
+        <span style="padding:0 4px;font-size:12px">${x.qty}</span>
+        <button class="qbtn" onclick="changeQty('${x.id}',1)">+</button>
+        <button class="qbtn" onclick="removeItem('${x.id}')" style="margin-left:3px">✕</button>
+      </span>
+      <span class="cart-row-price">$${(x.price*x.qty).toFixed(2)}</span>`;
+    list.appendChild(row);
+  });
+  totalEl.textContent=`$${t.total.toFixed(2)}`;
+  if(t.rate){
+    discEl.style.display='block';
+    discEl.textContent=`${Math.round(t.rate*100)}% discount applied — you save $${t.discount.toFixed(2)}`;
+  }else discEl.style.display='none';
+}
+
+function addRecommended(){['3','4','12'].forEach(id=>addById(id));toast('Recommended packs added to cart');}
+function exportCart(){const b=new Blob([JSON.stringify(getCart())],{type:'application/json'});const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(b),download:'32mansion_cart.json'});document.body.appendChild(a);a.click();a.remove();}
+function importCart(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result||'[]');if(Array.isArray(d)){localStorage.setItem('mansion_cart',JSON.stringify(d));renderCart();toast('Cart imported');}}catch{alert('Invalid JSON');}};r.readAsText(f);};i.click();}
+
+/* ── CHECKOUT ── */
+const CO_CD=30;
+function lastCO(){return+(localStorage.getItem('last_co_ts')||0);}
+function setLastCO(t){localStorage.setItem('last_co_ts',String(t));}
+
+function beginCheckout(){
+  if(!getCart().length){toast('Your cart is empty');return;}
+  const now=Date.now();
+  if(now-lastCO()<CO_CD*1000){toast(`Please wait ${Math.ceil((CO_CD*1000-(now-lastCO()))/1000)}s`);return;}
+  const code=genCode();
+  localStorage.setItem('last_code',code);
+  fillCheckout(code);
+  openM('checkout-modal','checkout-box');
+}
+
+function fillCheckout(code){
+  document.getElementById('order-code').textContent=code;
+  const t=totals();
+  const tot=t.total.toFixed(2);
+  document.getElementById('modal-total').textContent=
+    t.rate?`$${t.raw.toFixed(2)} → $${tot} (${Math.round(t.rate*100)}% off)`:`$${tot}`;
+  document.getElementById('modal-eta').textContent=
+    t.total>=100?'Estimated delivery: 0–2 hours (priority)':'Estimated delivery: 2–12 hours';
+  const items=document.getElementById('modal-cart-items');
+  items.innerHTML='';
+  getCart().forEach(x=>{
+    const d=document.createElement('div');
+    d.style.cssText='padding:3px 0;border-bottom:1px solid var(--border);color:var(--text2)';
+    d.textContent=`${x.name} × ${x.qty} — $${(x.price*x.qty).toFixed(2)}`;
+    items.appendChild(d);
+  });
+  document.getElementById('paypal-amt').textContent=`$${tot}`;
+  document.getElementById('pp-pay-btn').onclick=()=>window.open(`${PAYPAL}/${encodeURIComponent(tot)}`,'_blank');
+  document.getElementById('pp-dm-btn').onclick=()=>dmTG(code,tot,'paypal_dm');
+  document.getElementById('pp-notify-btn').onclick=()=>dmTG(code,tot,'paypal_paid');
+  document.getElementById('addr-usdt').textContent=CRYPTO.usdt;
+  document.getElementById('addr-btc').textContent=CRYPTO.btc;
+  document.getElementById('addr-eth').textContent=CRYPTO.eth;
+  document.getElementById('crypto-paid-btn').onclick=()=>dmTG(code,tot,'crypto_paid');
+  document.getElementById('crypto-notify-btn').onclick=()=>window.open(`https://t.me/${TG}`,'_blank');
+  document.getElementById('dm-btn').onclick=()=>{
+    const now=Date.now();
+    if(now-lastCO()<CO_CD*1000){toast(`Wait ${Math.ceil((CO_CD*1000-(now-lastCO()))/1000)}s`);return;}
+    setLastCO(Date.now());
+    dmTG(code,tot,document.getElementById('payment-method').value);
+  };
+  updatePaymentPanels();
+}
+
+function dmTG(code,total,method){
+  const cart=getCart();
+  const lines=cart.map(x=>`${x.name} ×${x.qty} — $${(x.price*x.qty).toFixed(2)}`).join('\n');
+  let msg=`Hello, I'd like to purchase.\nOrder Code: ${code}\nItems:\n${lines}\nTotal: $${total}\nPayment: ${method}`;
+  if(method==='paypal_paid') msg=`I completed PayPal payment for order ${code} — amount $${total}. TX ID: (paste here)`;
+  if(method==='crypto_paid') msg=`I sent crypto for order ${code}. Amount: $${total}. TX/Hash: (paste here)`;
+  window.open(`https://t.me/${TG}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function closeCheckout(){closeM('checkout-modal','checkout-box');}
+
+function updatePaymentPanels(){
+  const v=document.getElementById('payment-method')?.value;
+  ['pp-paypal','pp-crypto','pp-other'].forEach(id=>document.getElementById(id)?.classList.remove('active'));
+  const map={paypal:'pp-paypal',crypto:'pp-crypto'};
+  document.getElementById(map[v]||'pp-other')?.classList.add('active');
+}
+
+function copyAddress(k){navigator.clipboard?.writeText(CRYPTO[k]).then(()=>toast('Address copied')).catch(()=>alert('Copy failed'));}
+function copyAllAddresses(){navigator.clipboard?.writeText(`USDT: ${CRYPTO.usdt}\nBTC: ${CRYPTO.btc}\nETH: ${CRYPTO.eth}`).then(()=>toast('All addresses copied')).catch(()=>alert('Copy failed'));}
+
+function copyOrderSummary(){
+  const code=localStorage.getItem('last_code')||'—';
+  const c=getCart();
+  const t=totals();
+  let txt=`Order Code: ${code}\nItems:\n${c.map(x=>`${x.name} ×${x.qty} — $${(x.price*x.qty).toFixed(2)}`).join('\n')}\nTotal: $${t.total.toFixed(2)}`;
+  if(t.rate) txt+=` (${Math.round(t.rate*100)}% discount)`;
+  navigator.clipboard?.writeText(txt).then(()=>toast('Order summary copied')).catch(()=>alert('Copy failed'));
+}
+
+/* ── REVIEWS ── */
+const SAMPLE=[
+  {name:'Anon',rating:5,text:'Great links, fast replies.'},
+  {name:'Anon',rating:4,text:'Helpful support, been using since 2023!'},
+  {name:'Anon',rating:5,text:'Excellent value, packs exactly as described.'},
+  {name:'Anon',rating:4,text:'Fast delivery and friendly, recommended.'},
+  {name:'Anon',rating:5,text:'Top quality content. Will buy again.'},
+  {name:'Anon',rating:5,text:'Legit and trustworthy. 10/10 experience.'},
+];
+function getRevs(){try{return JSON.parse(localStorage.getItem('mansion_revs')||'null')||SAMPLE;}catch{return SAMPLE;}}
+
+function renderReviews(){
+  const el=document.getElementById('reviews-list');
+  const revs=getRevs();
+  el.innerHTML='';
+  let sum=0;
+  revs.forEach(r=>{
+    sum+=r.rating;
+    const d=document.createElement('div');
+    d.className='review-item';
+    d.innerHTML=`<div class="review-meta">
+      <span class="review-author">${esc(r.name||'Anon')}</span>
+      <span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+    </div>
+    <div class="review-text">${esc(r.text)}</div>`;
+    el.appendChild(d);
+  });
+  const avg=revs.length?(sum/revs.length).toFixed(1):0;
+  const el2=document.getElementById('avg-rating-display');
+  if(el2) el2.textContent=`${avg} / 5.0 (${revs.length} reviews)`;
+}
+
+let _starRating=5;
+function setStar(v){
+  _starRating=v;
+  document.getElementById('rev-rating').value=v;
+  document.querySelectorAll('#star-row .star').forEach(s=>s.classList.toggle('on',+s.dataset.v<=v));
+}
+
+const REV_CD=20;
+function lastRevTs(){return+(localStorage.getItem('last_rev_ts')||0);}
+function setLastRevTs(t){localStorage.setItem('last_rev_ts',String(t));}
+
+function openReviewModal(){
+  openM('review-modal','review-box');
+  ['rev-ok','rev-err'].forEach(id=>document.getElementById(id).style.display='none');
+  setStar(5);
+}
+
+function sendReview(){
+  const name=(document.getElementById('rev-name').value||'Anon').trim();
+  const rating=+document.getElementById('rev-rating').value;
+  const text=(document.getElementById('rev-text').value||'').trim();
+  const err=document.getElementById('rev-err');
+  err.style.display='none';
+  if(text.length<10){err.textContent='Review must be at least 10 characters.';err.style.display='block';return;}
+  const now=Date.now();
+  if(now-lastRevTs()<REV_CD*1000){err.textContent=`Please wait ${Math.ceil((REV_CD*1000-(now-lastRevTs()))/1000)}s.`;err.style.display='block';return;}
+  cooldownBtn(document.getElementById('rev-btn'),REV_CD);
+  setLastRevTs(Date.now());
+  const revs=getRevs();
+  revs.unshift({name:name||'Anon',rating,text});
+  localStorage.setItem('mansion_revs',JSON.stringify(revs));
+  renderReviews();
+  document.getElementById('rev-ok').style.display='block';
+  toast('Review submitted — thank you!');
+  setTimeout(()=>closeM('review-modal','review-box'),900);
+}
+
+/* ── SUPPORT ── */
+const SUP_CD=120;
+function lastSupTs(){return+(localStorage.getItem('last_sup_ts')||0);}
+function setLastSupTs(t){localStorage.setItem('last_sup_ts',String(t));}
+
+function openSupport(){openM('support-modal','support-box');['sup-ok','sup-err'].forEach(id=>document.getElementById(id).style.display='none');}
+
+function sendSupport(){
+  const u=(document.getElementById('sup-user').value||'').trim();
+  const m=(document.getElementById('sup-msg').value||'').trim();
+  const err=document.getElementById('sup-err');
+  err.style.display='none';
+  if(u.length<3){err.textContent='Username must be at least 3 characters.';err.style.display='block';return;}
+  if(m.length<30){err.textContent='Message must be at least 30 characters.';err.style.display='block';return;}
+  const now=Date.now();
+  if(now-lastSupTs()<SUP_CD*1000){err.textContent=`Please wait ${Math.ceil((SUP_CD*1000-(now-lastSupTs()))/1000)}s.`;err.style.display='block';return;}
+  cooldownBtn(document.getElementById('sup-btn'),SUP_CD);
+  setLastSupTs(Date.now());
+  document.getElementById('sup-ok').style.display='block';
+  toast('Support request submitted');
+}
+
+/* ── OFFER + PREVIEW ── */
+function openOffer(){openM('offer-modal','offer-box');document.getElementById('offer-timer').style.display='none';document.getElementById('offer-btn').disabled=false;}
+function closeOffer(){closeM('offer-modal','offer-box');clearInterval(window._offerT);}
+
+function startOffer(){
+  window.open(OFFER,'_blank');
+  document.getElementById('offer-btn').disabled=true;
+  document.getElementById('offer-timer').style.display='block';
+  let r=15; document.getElementById('countdown').textContent=r;
+  window._offerT=setInterval(()=>{r--;document.getElementById('countdown').textContent=r;if(r<=0){clearInterval(window._offerT);closeOffer();openPreview();}},1000);
+}
+
+let _ans=0;
+function openPreview(){
+  openM('preview-modal','preview-box');
+  const a=~~(Math.random()*9)+1,b=~~(Math.random()*9)+1;
+  document.getElementById('math-q').textContent=`${a} + ${b} = ?`;
+  _ans=a+b;
+  document.getElementById('math-err').style.display='none';
+  document.getElementById('math-ans').value='';
+}
+
+function checkAnswer(){
+  if(parseInt(document.getElementById('math-ans').value.trim())===_ans){
+    closeM('preview-modal','preview-box');
+    window.location.href=PREVIEW;
+  }else{
+    document.getElementById('math-err').style.display='block';
+  }
+}
+
+function openFreeLink(){openM('freelink-modal','freelink-box');}
+function openFreeGB(){openM('freegb-modal','freegb-box');}
+
+/* ── RATINGS ── */
+let _ratPack={id:'',title:''};
+function openRating(id,title){
+  _ratPack={id,title};
+  document.getElementById('rat-title').textContent=title;
+  document.getElementById('rat-val').value='5';
+  document.getElementById('rat-comment').value='';
+  document.getElementById('rat-ok').style.display='none';
+  openM('rating-modal','rating-box');
+}
+function sendRating(){
+  cooldownBtn(document.getElementById('rat-btn'),8);
+  document.getElementById('rat-ok').style.display='block';
+  toast('Rating submitted — thank you!');
+  setTimeout(()=>closeM('rating-modal','rating-box'),900);
+}
+
+/* ── REFERRAL ── */
+function ensureRef(){
+  let r=localStorage.getItem('mansion_ref');
+  if(!r){r=uid(8).toLowerCase();localStorage.setItem('mansion_ref',r);}
+  const link=`${location.origin}${location.pathname}?ref=${r}`;
+  ['ref-link','ref-modal-link'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=link;});
+}
+function handleRef(){
+  const ref=new URLSearchParams(location.search).get('ref');
+  if(ref){localStorage.setItem('last_ref',ref);toast(`Welcome — referred by ${ref}`);}
+}
+function copyReferral(){navigator.clipboard?.writeText(document.getElementById('ref-link').value).then(()=>toast('Referral link copied')).catch(()=>alert('Copy failed'));}
+function shareReferral(){const l=document.getElementById('ref-link').value;window.open(`https://t.me/share/url?url=${encodeURIComponent(l)}&text=${encodeURIComponent('Check out 32Mansion: '+l)}`,'_blank');}
+function shareWhatsApp(){const l=document.getElementById('ref-modal-link')?.value||document.getElementById('ref-link').value;window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent('32Mansion: '+l)}`,'_blank');}
+function shareTwitter(){const l=document.getElementById('ref-modal-link')?.value||document.getElementById('ref-link').value;window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent('32Mansion mod packs: '+l)}`,'_blank');}
+function openReferralPrompt(){openM('referral-modal','referral-box');}
+
+/* ── FAQ ── */
+function toggleFAQ(btn){
+  const a=btn.nextElementSibling;
+  const open=a.classList.contains('open');
+  a.classList.toggle('open',!open);
+  btn.classList.toggle('open',!open);
+}
+
+/* ── NEWSLETTER ── */
+function subscribeNewsletter(){
+  const e=(document.getElementById('newsletter-email').value||'').trim();
+  if(!e||!e.includes('@')){toast('Enter a valid email address');return;}
+  document.getElementById('newsletter-email').value='';
+  toast('Subscribed successfully!');
+}
+
+/* ── MISC ── */
+function updateOnline(){
+  const n=~~(18+Math.random()*60);
+  document.getElementById('visitor-count').textContent=n;
+  document.getElementById('sb-online').textContent=n;
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  document.querySelectorAll('.modal-backdrop').forEach(b=>{
+    if(b.style.display==='flex'){
+      const m=b.querySelector('.modal');
+      if(m){m.classList.remove('show');setTimeout(()=>b.style.display='none',200);}
+    }
+  });
+});
+
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{if(btt)btt.style.display=window.scrollY>400?'block':'none';});
+
+document.getElementById('payment-method')?.addEventListener('change',updatePaymentPanels);
+
+/* ── INIT ── */
+renderTable();
+renderCart();
+renderReviews();
+ensureRef();
+handleRef();
+updateOnline();
+setInterval(updateOnline,20000);
+updatePaymentPanels();
+</script>
+</body>
+</html>
